@@ -1,0 +1,2435 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundación Latinoamérica Joven | Salud Mental, Deporte y Cultura en Chile</title>
+    <meta name="description" content="Promovemos la salud mental a través del deporte, la educación, el arte, la cultura y el medio ambiente en sectores vulnerables de Chile. Dona con beneficio tributario Ley 21.440.">
+    <meta property="og:title" content="Fundación Latinoamérica Joven">
+    <meta property="og:description" content="Salud mental a través del deporte, educación, arte y cultura en Chile. Dona con beneficio tributario.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23FAF5EF' width='100' height='100' rx='20'/><text x='50' y='65' text-anchor='middle' font-family='serif' font-size='36' font-weight='bold' fill='%235BA4A4'>FLAJ</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para íconos de redes sociales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- HTML2PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "name": "Fundación Latinoamérica Joven",
+      "description": "Promovemos la salud mental a través del deporte, educación, arte, cultura y medio ambiente",
+      "address": { "@type": "PostalAddress", "addressCountry": "CL" },
+      "email": "alfonsobarril@gmail.com",
+      "telephone": "+56968424913"
+    }
+    </script>
+
+    <style>
+        /* =========================================================
+           VARIABLES Y RESET
+           ========================================================= */
+        :root {
+            /* Primarios */
+            --turquesa: #5BA4A4;
+            --turquesa-claro: #A8D8D8;
+            --verde-salvia: #8FAE8B;
+            --verde-oliva: #B5C9A8;
+            /* Secundarios */
+            --amarillo-mostaza: #D4A843;
+            --amarillo-suave: #F2D98D;
+            --terracota: #C17C5A;
+            --terracota-suave: #DEB8A0;
+            /* Acentos */
+            --lavanda: #B8A9C9;
+            --morado-claro: #D4C5E2;
+            --coral-suave: #E8A598;
+            --rosa-viejo: #D4A0A0;
+            /* Neutros */
+            --crema: #FAF5EF;
+            --marfil: #F5EFE0;
+            --arena: #E8DFD0;
+            --gris-calido: #6B6560;
+            --gris-oscuro: #3D3832;
+            --texto: #2C2824;
+            
+            /* Tipografía */
+            --font-serif-display: 'Instrument Serif', serif;
+            --font-serif-body: 'Source Serif 4', serif;
+            --font-mono: 'DM Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-serif-body);
+            font-weight: 300;
+            color: var(--texto);
+            background-color: var(--crema);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* =========================================================
+           ACCESIBILIDAD
+           ========================================================= */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--turquesa);
+            color: white;
+            padding: 8px;
+            z-index: 10000;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--turquesa);
+            outline-offset: 2px;
+        }
+
+        /* =========================================================
+           TIPOGRAFÍA
+           ========================================================= */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif-display);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--gris-oscuro);
+        }
+
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem; }
+        h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+        
+        .subtitle {
+            font-family: var(--font-serif-body);
+            font-weight: 600;
+            color: var(--gris-calido);
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+            font-weight: 500;
+        }
+
+        /* =========================================================
+           UTILIDADES Y ANIMACIONES
+           ========================================================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+            display: none;
+        }
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes staggerFadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-family: var(--font-serif-body);
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--amarillo-mostaza);
+            color: var(--gris-oscuro);
+        }
+        .btn-primary:hover {
+            background-color: var(--amarillo-suave);
+            letter-spacing: 0.05em;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 168, 67, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border-color: var(--turquesa);
+            color: var(--turquesa);
+        }
+        .btn-secondary:hover {
+            background-color: var(--turquesa);
+            color: white;
+            letter-spacing: 0.05em;
+            transform: translateY(-2px);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* =========================================================
+           HEADER - CON LOGO
+           ========================================================= */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(250, 245, 239, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--arena);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(250, 245, 239, 0.98);
+            box-shadow: 0 4px 20px rgba(44, 40, 36, 0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-family: var(--font-serif-display);
+            font-size: 1.6rem;
+            color: var(--turquesa);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--gris-oscuro);
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            cursor: pointer;
+            padding: 0.4rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover, nav a.active-link {
+            color: var(--turquesa);
+            background-color: rgba(91, 164, 164, 0.08);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gris-oscuro);
+            padding: 0.4rem 0.8rem;
+        }
+
+        /* =========================================================
+           REDES SOCIALES EN EL HEADER
+           ========================================================= */
+        .social-icons-header {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            margin-left: 1rem;
+        }
+
+        .social-icons-header a {
+            color: var(--gris-calido);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 0.3rem;
+        }
+
+        .social-icons-header a:hover {
+            color: var(--turquesa);
+            transform: scale(1.15);
+        }
+
+        /* =========================================================
+           SECCIÓN INICIO
+           ========================================================= */
+        .hero {
+            background: linear-gradient(135deg, var(--turquesa) 0%, var(--verde-salvia) 100%);
+            color: white;
+            padding: 8rem 1.5rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(44, 40, 36, 0.2);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            color: white;
+            margin-bottom: 1.5rem;
+            animation: staggerFadeIn 0.8s ease-out forwards;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            animation: staggerFadeIn 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: staggerFadeIn 0.8s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons .btn-secondary {
+            border-color: white;
+            color: white;
+        }
+        .hero-buttons .btn-secondary:hover {
+            background-color: white;
+            color: var(--turquesa);
+        }
+
+        .impact-bar {
+            background-color: var(--turquesa-claro);
+            padding: 3rem 1.5rem;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .impact-item h3 {
+            font-family: var(--font-mono);
+            font-size: 2.5rem;
+            color: var(--gris-oscuro);
+            margin-bottom: 0.5rem;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .program-card {
+            background-color: var(--crema);
+            border: 1px solid var(--arena);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(44, 40, 36, 0.08);
+        }
+
+        .program-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .campaign-box {
+            background-color: var(--marfil);
+            border-left: 4px solid var(--amarillo-mostaza);
+            padding: 2.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 4rem 0;
+        }
+
+        .progress-container {
+            background-color: var(--arena);
+            height: 12px;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--turquesa);
+            width: 0%;
+            border-radius: 6px;
+            transition: width 1.5s ease-out;
+        }
+
+        .tax-summary {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            margin: 4rem 0;
+            border: 1px solid var(--arena);
+        }
+
+        .tax-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial {
+            background: linear-gradient(135deg, var(--turquesa-claro) 0%, var(--verde-oliva) 100%);
+            padding: 4rem 1.5rem;
+            text-align: center;
+            border-radius: 12px;
+            position: relative;
+            margin: 4rem 0;
+        }
+
+        .quote-mark {
+            font-family: var(--font-serif-display);
+            font-size: 6rem;
+            color: var(--lavanda);
+            line-height: 1;
+            opacity: 0.6;
+        }
+
+        .testimonial blockquote {
+            font-family: var(--font-serif-display);
+            font-size: 1.8rem;
+            color: var(--gris-oscuro);
+            max-width: 700px;
+            margin: -2rem auto 1rem;
+        }
+
+        .cta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .cta-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--arena);
+            transition: all 0.3s;
+        }
+        .cta-card:hover {
+            border-color: var(--turquesa);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(44, 40, 36, 0.06);
+        }
+
+        /* =========================================================
+           SECCIÓN NOSOTROS
+           ========================================================= */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--turquesa);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background-color: var(--amarillo-mostaza);
+            border-radius: 50%;
+            border: 2px solid var(--crema);
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            color: var(--turquesa);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .mv-card {
+            background-color: var(--marfil);
+            padding: 2.5rem;
+            border-radius: 12px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--arena);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .value-card:hover {
+            border-color: var(--turquesa);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           SECCIÓN IMPACTO
+           ========================================================= */
+        .project-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin: 4rem 0;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            border: 1px solid var(--arena);
+        }
+
+        .project-detail.reverse {
+            direction: rtl;
+        }
+        .project-detail.reverse > * {
+            direction: ltr;
+        }
+
+        .project-image {
+            background: linear-gradient(135deg, var(--turquesa-claro), var(--verde-salvia));
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* Imagen real (cuando tengas fotos) */
+        .project-image-real {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: var(--verde-salvia);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            margin-bottom: 1rem;
+        }
+
+        .badge.gold {
+            background-color: var(--amarillo-mostaza);
+            color: var(--gris-oscuro);
+        }
+
+        .highlight-box {
+            border: 2px solid var(--amarillo-mostaza);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            background-color: var(--marfil);
+        }
+
+        /* =========================================================
+           SECCIÓN DONA (TABS)
+           ========================================================= */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--arena);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            font-family: var(--font-serif-body);
+            font-weight: 600;
+            color: var(--gris-calido);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--turquesa);
+            border-bottom-color: var(--turquesa);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .amount-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .amount-option {
+            position: relative;
+        }
+
+        .amount-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .amount-label {
+            display: block;
+            padding: 1rem;
+            text-align: center;
+            background-color: white;
+            border: 2px solid var(--arena);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+        }
+
+        .amount-option input:checked + .amount-label {
+            border-color: var(--turquesa);
+            background-color: var(--turquesa-claro);
+            color: var(--gris-oscuro);
+        }
+
+        .amount-desc {
+            font-size: 0.8rem;
+            color: var(--gris-calido);
+            margin-top: 0.5rem;
+            text-align: center;
+            font-family: var(--font-serif-body);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--gris-oscuro);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 1px solid var(--arena);
+            border-radius: 8px;
+            font-family: var(--font-serif-body);
+            font-size: 1rem;
+            background-color: white;
+            color: var(--texto);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--turquesa);
+            box-shadow: 0 0 0 3px rgba(91, 164, 164, 0.1);
+        }
+
+        .error-msg {
+            color: var(--coral-suave);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .tax-benefit-box {
+            background-color: var(--turquesa-claro);
+            border: 1px solid var(--turquesa);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        /* =========================================================
+           SECCIÓN LEY 21.440
+           ========================================================= */
+        .calculator-box {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--arena);
+            margin: 2rem 0;
+        }
+
+        .calc-result {
+            background-color: var(--marfil);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--amarillo-mostaza);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--arena);
+            margin-bottom: 1rem;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 1.5rem 0;
+            background: none;
+            border: none;
+            font-family: var(--font-serif-body);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--gris-oscuro);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--turquesa);
+        }
+
+        .faq-question[aria-expanded="true"]::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: var(--gris-calido);
+        }
+
+        .faq-answer-content {
+            padding-bottom: 1.5rem;
+        }
+
+        /* =========================================================
+           SECCIÓN TRANSPARENCIA
+           ========================================================= */
+        .fund-bars {
+            margin: 3rem 0;
+        }
+
+        .fund-bar-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .fund-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .fund-bar-track {
+            height: 24px;
+            background-color: var(--arena);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .fund-bar-fill {
+            height: 100%;
+            border-radius: 12px;
+            width: 0%;
+            transition: width 1.5s ease-out;
+        }
+
+        /* =========================================================
+           FOOTER - CON REDES SOCIALES
+           ========================================================= */
+        footer {
+            background-color: var(--gris-oscuro);
+            color: var(--arena);
+            padding: 4rem 1.5rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links h4 {
+            color: white;
+            font-family: var(--font-serif-body);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--arena);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--turquesa-claro);
+        }
+
+        /* Redes sociales en footer */
+        .footer-social {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            color: var(--arena);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background-color: var(--turquesa);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(91, 164, 164, 0.3);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gris-calido);
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--gris-calido);
+        }
+
+        /* =========================================================
+           MODALES Y OVERLAYS
+           ========================================================= */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--gris-oscuro);
+            color: white;
+            padding: 1.5rem;
+            z-index: 9999;
+            transform: translateY(100%);
+            transition: transform 0.5s ease-out;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        }
+
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+
+        .cookie-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(44, 40, 36, 0.8);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--crema);
+            border-radius: 12px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 3rem;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gris-oscuro);
+        }
+
+        #certificado-preview {
+            background: white;
+            padding: 3rem;
+            border: 2px solid var(--turquesa);
+            border-radius: 8px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        /* =========================================================
+           RESPONSIVE - TODOS LOS DISPOSITIVOS
+           ========================================================= */
+        
+        /* Tablets y teléfonos grandes */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+            
+            .tax-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Teléfonos y tablets pequeñas */
+        @media (max-width: 768px) {
+            /* Menú móvil */
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--crema);
+                flex-direction: column;
+                padding: 2rem;
+                border-bottom: 1px solid var(--arena);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                gap: 0.8rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 0.8rem 1rem;
+                font-size: 1.1rem;
+            }
+
+            /* Social icons en móvil */
+            .social-icons-header {
+                display: none;
+            }
+
+            /* Logo más pequeño en móvil */
+            .logo-img {
+                height: 38px;
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+
+            /* Hero */
+            .hero {
+                padding: 5rem 1rem 4rem;
+            }
+            
+            .hero h1 {
+                font-size: clamp(2rem, 6vw, 2.8rem);
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            /* Impact grid */
+            .impact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+
+            .impact-item h3 {
+                font-size: 2rem;
+            }
+
+            /* Programas */
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Grids */
+            .mv-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .tax-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-detail {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 1.5rem;
+                margin: 2rem 0;
+            }
+
+            .project-detail.reverse {
+                direction: ltr;
+            }
+            
+            .project-image {
+                height: 200px;
+            }
+
+            .project-image-real {
+                height: 200px;
+            }
+
+            /* Amount grid */
+            .amount-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+
+            /* Footer */
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            /* Valores */
+            .values-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            /* CTA */
+            .cta-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            /* Botones full width en móvil */
+            .btn {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            /* Testimonio */
+            .testimonial blockquote {
+                font-size: 1.3rem;
+            }
+
+            /* Secciones */
+            .section {
+                padding: 3rem 0;
+            }
+
+            .tax-summary {
+                padding: 1.5rem;
+            }
+
+            .campaign-box {
+                padding: 1.5rem;
+            }
+
+            /* Tabs */
+            .tabs {
+                gap: 0.3rem;
+            }
+            
+            .tab-btn {
+                padding: 0.7rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Teléfonos muy pequeños */
+        @media (max-width: 480px) {
+            .impact-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .amount-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                padding: 0.5rem 1rem;
+            }
+
+            .logo-img {
+                height: 32px;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            #certificado-preview {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Ajustes para pantallas muy grandes */
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- HEADER CON LOGO Y REDES SOCIALES -->
+    <header id="main-header">
+        <div class="header-content">
+            <a href="#" class="logo-container" onclick="navigateTo('inicio'); return false;">
+                <!-- LOGO: Reemplaza "logo-flaj.png" con el nombre real de tu archivo de logo -->
+                <img src="images/logo-flaj.png" alt="Fundación Latinoamérica Joven" class="logo-img" onerror="this.style.display='none'">
+                <span class="logo-text">FLAJ</span>
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Abrir menú" onclick="toggleMobileMenu()">☰</button>
+            
+            <nav>
+                <ul id="main-nav">
+                    <li><a onclick="navigateTo('inicio')">Inicio</a></li>
+                    <li><a onclick="navigateTo('nosotros')">Nosotros</a></li>
+                    <li><a onclick="navigateTo('impacto')">Impacto</a></li>
+                    <li><a onclick="navigateTo('ley-21440')">Ley 21.440</a></li>
+                    <li><a onclick="navigateTo('transparencia')">Transparencia</a></li>
+                    <li><a onclick="navigateTo('participa')">Participa</a></li>
+                    <li><a onclick="navigateTo('contacto')">Contacto</a></li>
+                    <li><a class="btn btn-primary" onclick="navigateTo('dona')" style="padding: 0.5rem 1.5rem; color: var(--gris-oscuro);">DONAR</a></li>
+                    
+                    <!-- Redes sociales en el menú (solo visible en escritorio) -->
+                    <li class="social-icons-header">
+                        <a href="https://instagram.com/tucuenta" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/tucuenta" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com/tucuenta" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://youtube.com/tucanal" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://linkedin.com/company/tucuenta" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- SECCIÓN 1: INICIO -->
+        <section id="inicio" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Cada mente sana es una comunidad que se transforma</h1>
+                    <p>Promovemos la salud mental a través del deporte, la educación, la ciencia, el arte, la cultura y el medio ambiente en sectores vulnerables de Chile.</p>
+                    <div class="hero-buttons">
+                        <a class="btn btn-primary" onclick="navigateTo('dona')">DONAR AHORA</a>
+                        <a class="btn btn-secondary" onclick="navigateTo('impacto')">CONOCE NUESTRO IMPACTO</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="impact-bar">
+                <div class="container">
+                    <div class="impact-grid">
+                        <div class="impact-item fade-up">
+                            <h3 class="count-up" data-target="400">0</h3>
+                            <p>Personas beneficiadas</p>
+                        </div>
+                        <div class="impact-item fade-up">
+                            <h3 class="count-up" data-target="3">0</h3>
+                            <p>Proyectos activos</p>
+                        </div>
+                        <div class="impact-item fade-up">
+                            <h3 class="count-up" data-target="2">0</h3>
+                            <p>Medallas internacionales</p>
+                        </div>
+                        <div class="impact-item fade-up">
+                            <h3 class="count-up" data-target="100">0</h3>
+                            <p>% Gratuito para comunidades</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div style="text-align: center; margin-top: 5rem;">
+                    <h2>Nuestros Programas</h2>
+                    <p class="subtitle">Intervenciones diseñadas para transformar realidades</p>
+                </div>
+                
+                <div class="programs-grid">
+                    <div class="program-card fade-up">
+                        <div class="program-icon">🥋</div>
+                        <h3>Deporte y Salud Mental</h3>
+                        <p>Sambo, artes marciales y deporte comunitario como herramienta terapéutica para jóvenes en sectores vulnerables.</p>
+                        <a onclick="navigateTo('impacto')" style="color: var(--turquesa); font-weight: 600; cursor: pointer; margin-top: 1rem; display: inline-block;">Ver proyecto →</a>
+                    </div>
+                    <div class="program-card fade-up">
+                        <div class="program-icon">🌱</div>
+                        <h3>Medio Ambiente</h3>
+                        <p>Actividades protectoras en entornos naturales que fortalecen el bienestar emocional y la conexión con la tierra.</p>
+                        <a onclick="navigateTo('impacto')" style="color: var(--turquesa); font-weight: 600; cursor: pointer; margin-top: 1rem; display: inline-block;">Ver proyecto →</a>
+                    </div>
+                    <div class="program-card fade-up">
+                        <div class="program-icon">🤝</div>
+                        <h3>Prevención de Adicciones</h3>
+                        <p>Grupos de autoayuda y prevención de consumo problemático en territorios vulnerables con acompañamiento profesional.</p>
+                        <a onclick="navigateTo('impacto')" style="color: var(--turquesa); font-weight: 600; cursor: pointer; margin-top: 1rem; display: inline-block;">Ver proyecto →</a>
+                    </div>
+                    <div class="program-card fade-up">
+                        <div class="program-icon">🎲</div>
+                        <h3>Prevención de Ludopatía</h3>
+                        <p>Grupos de ayuda especializados para la prevención y tratamiento de adicciones al juego en la comunidad.</p>
+                        <a onclick="navigateTo('impacto')" style="color: var(--turquesa); font-weight: 600; cursor: pointer; margin-top: 1rem; display: inline-block;">Ver proyecto →</a>
+                    </div>
+                </div>
+
+                <div class="campaign-box fade-up">
+                    <h3>Campeones de Sambo: Deporte que transforma vidas</h3>
+                    <p style="margin: 1rem 0;">Apoya a nuestra delegación que representó a Chile en el Panamericano de Costa Rica, obteniendo medallas de plata y bronce.</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" data-width="68%"></div>
+                    </div>
+                    <p class="mono" style="font-size: 0.9rem; color: var(--gris-calido);">127 donantes · Faltan $1.600.000 para la meta</p>
+                    <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="navigateTo('dona')">DONAR A ESTA CAMPAÑA</button>
+                </div>
+
+                <div class="tax-summary fade-up">
+                    <h2 style="text-align: center;">Tu donación tiene beneficio tributario real</h2>
+                    <div class="tax-grid">
+                        <div>
+                            <h3>Personas Naturales</h3>
+                            <p>Deduce hasta el 5% de tu base imponible. Tope: 10.000 UTM.</p>
+                        </div>
+                        <div>
+                            <h3>Empresas</h3>
+                            <p>Deduce hasta el 5% de tu base imponible. Tope: 20.000 UTM.</p>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button class="btn btn-secondary" onclick="navigateTo('ley-21440')">CALCULA TU BENEFICIO</button>
+                    </div>
+                </div>
+
+                <div class="testimonial fade-up">
+                    <div class="quote-mark">"</div>
+                    <blockquote>Gracias al programa de deporte, mi hijo encontró una razón para seguir adelante y una comunidad que lo apoya.</blockquote>
+                    <p class="mono">— Madre de beneficiario, Santiago</p>
+                </div>
+
+                <div style="text-align: center; margin: 5rem 0;">
+                    <h2>Sé Parte del Cambio</h2>
+                    <div class="cta-grid">
+                        <div class="cta-card">
+                            <h3>Dona</h3>
+                            <p>Tu generosidad transforma vidas</p>
+                            <button class="btn btn-primary" style="margin-top: 1rem;" onclick="navigateTo('dona')">Donar</button>
+                        </div>
+                        <div class="cta-card">
+                            <h3>Voluntario</h3>
+                            <p>Tu tiempo vale oro</p>
+                            <button class="btn btn-secondary" style="margin-top: 1rem;" onclick="navigateTo('participa')">Inscribirme</button>
+                        </div>
+                        <div class="cta-card">
+                            <h3>Alianza Corporativa</h3>
+                            <p>Tu empresa puede hacer la diferencia</p>
+                            <button class="btn btn-secondary" style="margin-top: 1rem;" onclick="navigateTo('contacto')">Contactar</button>
+                        </div>
+                        <div class="cta-card">
+                            <h3>Suscríbete</h3>
+                            <p>Mantente informado</p>
+                            <button class="btn btn-secondary" style="margin-top: 1rem;" onclick="navigateTo('participa')">Suscribirme</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: NOSOTROS -->
+        <section id="nosotros" class="section">
+            <div class="container">
+                <div style="text-align: center; padding: 3rem 0;">
+                    <h2>Quiénes Somos</h2>
+                    <p class="subtitle">Un equipo comprometido con la salud mental de las comunidades</p>
+                </div>
+
+                <!-- Imagen del equipo (cuando tengas la foto) -->
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <img src="images/equipo-fundacion.jpg" alt="Equipo de la Fundación Latinoamérica Joven" style="max-width: 100%; border-radius: 12px; max-height: 400px; object-fit: cover;" onerror="this.style.display='none'">
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item fade-up">
+                        <div class="timeline-date">Agosto 2022</div>
+                        <h3>Nace Fundación Latinoamérica Joven</h3>
+                        <p>Constitución legal en la comuna de Estación Central, Chile.</p>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <div class="timeline-date">2023</div>
+                        <h3>Primeros programas activos</h3>
+                        <p>Prevención de consumo problemático mediante grupos de autoayuda.</p>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <div class="timeline-date">2024</div>
+                        <h3>Convenio con la Federación Chilena de Sambo</h3>
+                        <p>Deporte como factor protector psicosocial en sectores vulnerables.</p>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <div class="timeline-date">2025</div>
+                        <h3>Deporte como herramienta terapéutica</h3>
+                        <p>Jóvenes de sectores vulnerables capacitados en sambo participan en circuito oficial, beneficiando a 400 personas.</p>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <div class="timeline-date">2026</div>
+                        <h3>Participación Internacional</h3>
+                        <p>Delegación Chile en el Panamericano de Costa Rica obteniendo 1 plata y 1 bronce.</p>
+                    </div>
+                </div>
+
+                <div class="mv-grid">
+                    <div class="mv-card fade-up">
+                        <h3>Misión</h3>
+                        <p>Promover y fomentar la salud mental a través del deporte, la educación, el medio ambiente, el arte y la cultura como paradigma de la persona humana y como elemento de integración y desarrollo psicosocial de las comunidades y grupos humanos.</p>
+                    </div>
+                    <div class="mv-card fade-up">
+                        <h3>Visión</h3>
+                        <p>Ser reconocidos como una fundación líder en la promoción de la salud mental integral, transformando vidas y fortaleciendo el tejido social de las comunidades hasta convertirnos en un referente nacional de desarrollo psicosocial, inclusión y bienestar humano.</p>
+                    </div>
+                </div>
+
+                <h2 style="text-align: center; margin-top: 4rem;">Nuestros Valores</h2>
+                <div class="values-grid">
+                    <div class="value-card fade-up"><h4>Transparencia</h4><p>Gestionamos los recursos con total honestidad</p></div>
+                    <div class="value-card fade-up"><h4>Inclusión</h4><p>Nadie queda fuera por su condición</p></div>
+                    <div class="value-card fade-up"><h4>Innovación Social</h4><p>Soluciones nuevas para problemas antiguos</p></div>
+                    <div class="value-card fade-up"><h4>Juventud y Liderazgo</h4><p>Los jóvenes son protagonistas</p></div>
+                    <div class="value-card fade-up"><h4>Equidad de Género</h4><p>Oportunidades iguales para todas</p></div>
+                    <div class="value-card fade-up"><h4>Sostenibilidad</h4><p>Cuidar la naturaleza es cuidarnos</p></div>
+                    <div class="value-card fade-up"><h4>Participación</h4><p>Las comunidades deciden su destino</p></div>
+                </div>
+
+                <div style="text-align: center; margin: 5rem 0; padding: 3rem; background-color: var(--marfil); border-radius: 12px;">
+                    <h3>Alianzas Estratégicas</h3>
+                    <p style="margin: 1rem 0; font-size: 1.2rem; color: var(--turquesa); font-weight: 600;">Federación Chilena de Sambo y Artes Marciales</p>
+                    <p style="max-width: 600px; margin: 0 auto;">Convenio de colaboración que permite utilizar el deporte de combate como herramienta terapéutica y de contención emocional, llevando a nuestros jóvenes a competir a nivel internacional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: IMPACTO -->
+        <section id="impacto" class="section">
+            <div class="container">
+                <div style="text-align: center; padding: 3rem 0;">
+                    <h2>Nuestro Impacto</h2>
+                    <p class="subtitle">Evidencia tangible de transformación comunitaria</p>
+                </div>
+
+                <div class="project-detail fade-up">
+                    <div class="project-image">
+                        <!-- Imagen real (cuando tengas la foto) -->
+                        <img src="images/grupos-apoyo.jpg" alt="Grupos de apoyo comunitario" class="project-image-real" onerror="this.parentElement.innerHTML='Imagen: Grupos de apoyo comunitario'">
+                    </div>
+                    <div>
+                        <span class="badge">Proyecto Activo</span>
+                        <h3>Prevención de Consumo Problemático</h3>
+                        <p>Grupos de autoayuda en territorios vulnerables, facilitados por profesionales de la salud mental. Trabajamos en la reducción de daños y la reinserción social.</p>
+                        <ul style="margin: 1.5rem 0; padding-left: 1.5rem; color: var(--gris-calido);">
+                            <li>120 participantes activos</li>
+                            <li>2 sesiones semanales por grupo</li>
+                            <li>Seguimiento continuo a 6 meses</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="navigateTo('dona')">DONA A ESTE PROYECTO</button>
+                    </div>
+                </div>
+
+                <div class="project-detail reverse fade-up">
+                    <div class="project-image">
+                        <img src="images/sambo-competencia.jpg" alt="Competencia de Sambo" class="project-image-real" onerror="this.parentElement.innerHTML='Imagen: Competencia de Sambo'">
+                    </div>
+                    <div>
+                        <span class="badge">Proyecto Activo</span>
+                        <span class="badge gold">Medallas Internacionales</span>
+                        <h3>Factores Protectores Psicosociales</h3>
+                        <p>Deporte y actividades medioambientales como eje central. El caso de éxito de nuestra delegación en Costa Rica demuestra que el talento, con apoyo, brilla.</p>
+                        <div class="highlight-box">
+                            <strong>Campeones de Sambo — Delegación Chile en Costa Rica</strong><br>
+                            1 medalla de plata · 1 medalla de bronce
+                        </div>
+                        <button class="btn btn-primary" onclick="navigateTo('dona')">DONA A ESTE PROYECTO</button>
+                    </div>
+                </div>
+
+                <div class="project-detail fade-up">
+                    <div class="project-image">
+                        <img src="images/taller-comunitario.jpg" alt="Taller comunitario" class="project-image-real" onerror="this.parentElement.innerHTML='Imagen: Taller comunitario'">
+                    </div>
+                    <div>
+                        <span class="badge">Proyecto Activo</span>
+                        <h3>Prevención Comunitaria de Ludopatía</h3>
+                        <p>Grupos de ayuda especializados para adicciones al juego, un problema creciente en sectores vulnerables. Ofrecemos contención, educación financiera y apoyo familiar.</p>
+                        <button class="btn btn-primary" onclick="navigateTo('dona')">DONA A ESTE PROYECTO</button>
+                    </div>
+                </div>
+
+                <div style="margin: 5rem 0; text-align: center;">
+                    <h3>Mapa de Impacto</h3>
+                    <div style="background-color: var(--marfil); height: 400px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-top: 2rem; border: 1px solid var(--arena);">
+                        <p class="mono" style="color: var(--gris-calido);">[ Mapa SVG de Chile con puntos geolocalizables: Estación Central, La Pintana, Puente Alto ]</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: DONA -->
+        <section id="dona" class="section">
+            <div class="container">
+                <div style="text-align: center; padding: 3rem 0;">
+                    <h2>Haz tu Donación</h2>
+                    <p class="subtitle">Tu aporte se transforma en vidas transformadas. Todas las donaciones son deducibles de impuestos (Ley 21.440).</p>
+                </div>
+
+                <div class="tabs" role="tablist">
+                    <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('tab-individual')">Individual</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tab-empresarial')">Empresarial</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tab-especie')">En Especie</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tab-socios')">Socios Mensuales</button>
+                </div>
+
+                <!-- TAB INDIVIDUAL -->
+                <div id="tab-individual" class="tab-content active" role="tabpanel">
+                    <form id="form-donacion-individual" onsubmit="procesarDonacion(event)">
+                        <h3>1. Selecciona tu monto</h3>
+                        <div class="amount-grid">
+                            <div class="amount-option">
+                                <input type="radio" name="monto" id="m1" value="5000" onchange="actualizarBeneficio(5000)">
+                                <label for="m1" class="amount-label">$5.000</label>
+                                <p class="amount-desc">Financia materiales para una sesión grupal</p>
+                            </div>
+                            <div class="amount-option">
+                                <input type="radio" name="monto" id="m2" value="10000" onchange="actualizarBeneficio(10000)">
+                                <label for="m2" class="amount-label">$10.000</label>
+                                <p class="amount-desc">Apoya una semana de actividades deportivas</p>
+                            </div>
+                            <div class="amount-option">
+                                <input type="radio" name="monto" id="m3" value="25000" onchange="actualizarBeneficio(25000)" checked>
+                                <label for="m3" class="amount-label">$25.000</label>
+                                <p class="amount-desc">Financia una sesión de prevención para 10 personas</p>
+                            </div>
+                            <div class="amount-option">
+                                <input type="radio" name="monto" id="m4" value="50000" onchange="actualizarBeneficio(50000)">
+                                <label for="m4" class="amount-label">$50.000</label>
+                                <p class="amount-desc">Cubre un mes de acompañamiento psicosocial</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>O ingresa tu monto personalizado:</label>
+                            <input type="number" id="monto-custom" placeholder="$" oninput="actualizarBeneficio(this.value)">
+                        </div>
+
+                        <h3 style="margin-top: 2rem;">2. Elige el destino</h3>
+                        <div class="form-group">
+                            <select id="destino-donacion">
+                                <option value="general">Donde más se necesite</option>
+                                <option value="consumo">Prevención de Consumo Problemático</option>
+                                <option value="deporte">Factores Protectores Psicosociales (Deporte)</option>
+                                <option value="ludopatia">Prevención de Ludopatía</option>
+                            </select>
+                        </div>
+
+                        <div class="tax-benefit-box">
+                            <h4>Tu beneficio tributario estimado</h4>
+                            <p>Con esta donación, podrías recuperar hasta <strong id="beneficio-estimado" class="mono" style="font-size: 1.2rem;">$3.750</strong> en tu declaración de impuestos (Ley 21.440).</p>
+                        </div>
+
+                        <h3>3. Tus datos</h3>
+                        <div class="form-group">
+                            <label for="donante-nombre">Nombre completo *</label>
+                            <input type="text" id="donante-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="donante-rut">RUT *</label>
+                            <input type="text" id="donante-rut" placeholder="12.345.678-9" required onblur="validarRUT(this)">
+                            <span class="error-msg" id="rut-error">Formato de RUT inválido</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="donante-email">Email *</label>
+                            <input type="email" id="donante-email" required>
+                        </div>
+
+                        <h3>4. Método de pago</h3>
+                        <div class="form-group">
+                            <label><input type="radio" name="pago" value="donando" checked> Donando.cl (Recomendado)</label>
+                            <label style="display: block; margin-top: 0.5rem;"><input type="radio" name="pago" value="transferencia"> Transferencia bancaria</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full" style="margin-top: 2rem; font-size: 1.2rem;">DONAR AHORA</button>
+                    </form>
+                </div>
+
+                <!-- TAB EMPRESARIAL -->
+                <div id="tab-empresarial" class="tab-content" role="tabpanel">
+                    <h3>Tu empresa puede transformar vidas y ahorrar en impuestos</h3>
+                    <div class="calculator-box">
+                        <h4>Calculadora de Beneficio Tributario Empresa</h4>
+                        <div class="form-group">
+                            <label>Base imponible anual ($)</label>
+                            <input type="number" id="emp-base" value="100000000">
+                        </div>
+                        <div class="form-group">
+                            <label>Monto a donar ($)</label>
+                            <input type="number" id="emp-monto" value="3000000">
+                        </div>
+                        <div class="form-group">
+                            <label>Régimen tributario</label>
+                            <select id="emp-regimen">
+                                <option value="general">Régimen General (Puede acogerse)</option>
+                                <option value="pyme_transparente">Pro Pyme Transparente (Puede acogerse)</option>
+                                <option value="pyme_general">Pro Pyme General (NO permite acogerse a Ley 21.440)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" onclick="calcularEmpresa()">Calcular Beneficio</button>
+                        
+                        <div id="emp-resultado" class="calc-result" style="display: none;">
+                            <!-- Resultado inyectado por JS -->
+                        </div>
+                    </div>
+                    <p style="margin-top: 2rem;">¿Listo para donar? <a onclick="navigateTo('contacto')" style="color: var(--turquesa); cursor: pointer; text-decoration: underline;">Solicita el Certificado N° 73 y coordina la donación.</a></p>
+                </div>
+
+                <!-- TAB ESPECIE -->
+                <div id="tab-especie" class="tab-content" role="tabpanel">
+                    <h3>También puedes donar bienes</h3>
+                    <p style="margin-bottom: 2rem;">Exento de IVA e impuestos de importación (Ley 21.440).</p>
+                    <div class="values-grid" style="margin-bottom: 2rem;">
+                        <div class="value-card">💻 Equipos tecnológicos</div>
+                        <div class="value-card">🪑 Mobiliario</div>
+                        <div class="value-card">👕 Ropa y alimentos</div>
+                        <div class="value-card">⚽ Materiales deportivos</div>
+                    </div>
+                    <form onsubmit="event.preventDefault(); alert('¡Gracias! Te contactaremos para coordinar la recepción.');">
+                        <div class="form-group">
+                            <label>Tipo de bien</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción y valor estimado</label>
+                            <textarea rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre de contacto</label>
+                            <input type="text" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">OFRECER DONACIÓN EN ESPECIE</button>
+                    </form>
+                </div>
+
+                <!-- TAB SOCIOS -->
+                <div id="tab-socios" class="tab-content" role="tabpanel">
+                    <h3>Hazte Socio Mensual</h3>
+                    <p>La sostenibilidad de nuestros programas depende de aliados comprometidos.</p>
+                    <div class="amount-grid" style="max-width: 600px; margin: 2rem auto;">
+                        <div class="amount-option"><input type="radio" name="socio" id="s1" value="10000"><label for="s1" class="amount-label">$10.000/mes</label></div>
+                        <div class="amount-option"><input type="radio" name="socio" id="s2" value="20000"><label for="s2" class="amount-label">$20.000/mes</label></div>
+                        <div class="amount-option"><input type="radio" name="socio" id="s3" value="30000"><label for="s3" class="amount-label">$30.000/mes</label></div>
+                        <div class="amount-option"><input type="radio" name="socio" id="s4" value="50000"><label for="s4" class="amount-label">$50.000/mes</label></div>
+                    </div>
+                    <ul style="max-width: 500px; margin: 2rem auto; padding-left: 1.5rem; color: var(--gris-calido);">
+                        <li>Reporte trimestral personalizado de impacto</li>
+                        <li>Certificado anual consolidado para impuestos</li>
+                        <li>Invitación a eventos exclusivos de la fundación</li>
+                    </ul>
+                    <button class="btn btn-primary btn-full" style="max-width: 400px; margin: 0 auto; display: block;" onclick="alert('Redirigiendo a plataforma de pago recurrente...')">HACERME SOCIO MENSUAL</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: LEY 21.440 -->
+        <section id="ley-21440" class="section">
+            <div class="container">
+                <div style="text-align: center; padding: 3rem 0;">
+                    <h2>Ley 21.440: Beneficio Tributario</h2>
+                    <p class="subtitle">Desde 2023, donar a organizaciones como la nuestra te permite ahorrar en impuestos.</p>
+                </div>
+
+                <div style="display: flex; justify-content: space-around; text-align: center; margin: 3rem 0; flex-wrap: wrap; gap: 2rem;">
+                    <div class="fade-up">
+                        <div style="font-size: 3rem; color: var(--turquesa);">1</div>
+                        <h4>Donas</h4>
+                        <p>A través de nuestra plataforma segura</p>
+                    </div>
+                    <div class="fade-up">
+                        <div style="font-size: 3rem; color: var(--turquesa);">2</div>
+                        <h4>Recibes Certificado N° 73</h4>
+                        <p>Validado por el SII automáticamente</p>
+                    </div>
+                    <div class="fade-up">
+                        <div style="font-size: 3rem; color: var(--turquesa);">3</div>
+                        <h4>Deduces ante el SII</h4>
+                        <p>En tu declaración anual de renta</p>
+                    </div>
+                </div>
+
+                <div class="calculator-box">
+                    <h3>Calculadora Personas Naturales</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Renta bruta mensual ($)</label>
+                            <input type="number" id="pn-renta" value="1500000">
+                        </div>
+                        <div class="form-group">
+                            <label>Monto mensual a donar ($)</label>
+                            <input type="number" id="pn-monto" value="25000">
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="calcularPersonaNatural()">Calcular Ahorro</button>
+                    <div id="pn-resultado" class="calc-result" style="display: none;"></div>
+                </div>
+
+                <h3 style="margin-top: 4rem;">Preguntas Frecuentes Tributarias</h3>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">¿Quiénes pueden donar con beneficio tributario?</button>
+                        <div class="faq-answer"><div class="faq-answer-content">Personas naturales y jurídicas que tengan rentas afectas a impuestos en Chile.</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">¿Las empresas del Estado o municipalidades pueden donar?</button>
+                        <div class="faq-answer"><div class="faq-answer-content">No, la ley excluye expresamente a los órganos del Estado y municipalidades de este beneficio.</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">¿Qué pasa si mi empresa es Pro Pyme General?</button>
+                        <div class="faq-answer"><div class="faq-answer-content">Las empresas acogidas al Régimen Pro Pyme General NO pueden acogerse a los beneficios de la Ley 21.440.</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">¿Las donaciones en especie tienen beneficio?</button>
+                        <div class="faq-answer"><div class="faq-answer-content">Sí, están exentas de IVA e impuestos de importación, y son deducibles de la renta.</div></div>
+                    </div>
+                </div>
+                <p style="margin-top: 2rem; font-size: 0.85rem; color: var(--gris-calido); font-style: italic;">Disclaimer: Información orientativa. Consulta con un profesional tributario. UTM se actualiza mensualmente en sii.cl (Valor UTM usado: $67.000).</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: TRANSPARENCIA -->
+        <section id="transparencia" class="section">
+            <div class="container">
+                <div style="text-align: center; padding: 3rem 0;">
+                    <h2>Transparencia</h2>
+                    <p class="subtitle">Tu confianza es nuestro mayor activo</p>
+                </div>
+
+                <div class="fund-bars fade-up">
+                    <h3>Destino de los Fondos (2025)</h3>
+                    <div class="fund-bar-item">
+                        <div class="fund-bar-label"><span>Programas directos</span><span class="mono">80%</span></div>
+                        <div class="fund-bar-track"><div class="fund-bar-fill" data-width="80%" style="background-color: var(--turquesa);"></div></div>
+                    </div>
+                    <div class="fund-bar-item">
+                        <div class="fund-bar-label"><span>Administración</span><span class="mono">12%</span></div>
+                        <div class="fund-bar-track"><div class="fund-bar-fill" data-width="12%" style="background-color: var(--amarillo-mostaza);"></div></div>
+                    </div>
+                    <div class="fund-bar-item">
+                        <div class="fund-bar-label"><span>Captación de fondos</span><span class="mono">8%</span></div>
+                        <div class="fund-bar-track"><div class="fund-bar-fill" data-width="8%" style="background-color: var(--verde-salvia);"></div></div>
+                    </div>
+                </div>
+
+                <div class="tabs" style="margin-top: 4rem;">
+                    <button class="tab-btn active" onclick="switchDocTab('doc-financieros')">Estados Financieros</button>
+                    <button class="tab-btn" onclick="switchDocTab('doc-informes')">Informes de Impacto</button>
+                    <button class="tab-btn" onclick="switchDocTab('doc-estatutos')">Estatutos y Políticas</button>
+                </div>
+
+                <div id="doc-financieros" class="tab-content active">
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid var(--arena); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <strong>Balance General 2025</strong><br>
+                            <span class="mono" style="font-size: 0.85rem; color: var(--gris-calido);">PDF · 1.2 MB · Ene 2026</span>
+                        </div>
+                        <button class="btn btn-secondary" style="padding: 0.5rem 1rem;">Descargar</button>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid var(--arena); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <strong>Estado de Resultados 2025</strong><br>
+                            <span class="mono" style="font-size: 0.85rem; color: var(--gris-calido);">PDF · 800 KB · Ene 2026</span>
+                        </div>
+                        <button class="btn btn-secondary" style="padding: 0.5rem 1rem;">Descargar</button>
+                    </div>
+                </div>
+                <div id="doc-informes" class="tab-content">
+                    <p>Informes de impacto trimestrales disponibles próximamente.</p>
+                </div>
+                <div id="doc-estatutos" class="tab-content">
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--arena); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <strong>Estatutos Fundación Latinoamérica Joven</strong><br>
+                            <span class="mono" style="font-size: 0.85rem; color: var(--gris-calido);">PDF · Actualizado 2022</span>
+                        </div>
+                        <button class="btn btn-secondary" style="padding: 0.5rem 1rem;">Descargar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 7: PARTICIPA -->
+        <section id="participa" class="section">
+            <div class="container">
+                <div style="text-align: center; padding: 3rem 0;">
+                    <h2>Participa</h2>
+                    <p class="subtitle">Hay muchas formas de sumar al cambio</p>
+                </div>
+
+                <div style="max-width: 600px; margin: 0 auto; background: white; padding: 2rem; border-radius: 12px; border: 1px solid var(--arena);">
+                    <h3 style="margin-bottom: 1.5rem;">Sé Voluntario</h3>
+                    <form onsubmit="event.preventDefault(); alert('¡Gracias por tu interés! Te contactaremos pronto.');">
+                        <div class="form-group">
+                            <label>Nombre completo</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Áreas de interés</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem;">
+                                <label><input type="checkbox"> Deporte</label>
+                                <label><input type="checkbox"> Educación</label>
+                                <label><input type="checkbox"> Salud Mental</label>
+                                <label><input type="checkbox"> Medio Ambiente</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Motivación</label>
+                            <textarea rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">INSCRIBIRME COMO VOLUNTARIO</button>
+                    </form>
+                </div>
+
+                <div style="margin-top: 4rem; text-align: center;">
+                    <h3>Newsletter</h3>
+                    <p>Recibe un resumen mensual de nuestras actividades.</p>
+                    <form style="max-width: 400px; margin: 1.5rem auto; display: flex; gap: 0.5rem; flex-wrap: wrap;" onsubmit="event.preventDefault(); alert('¡Suscrito!');">
+                        <input type="email" placeholder="Tu correo electrónico" required style="flex: 1; padding: 0.875rem; border: 1px solid var(--arena); border-radius: 8px; min-width: 200px;">
+                        <button type="submit" class="btn btn-primary" style="flex: 0 0 auto;">Suscribirme</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 8: CONTACTO -->
+        <section id="contacto" class="section">
+            <div class="container">
+                <div style="text-align: center; padding: 3rem 0;">
+                    <h2>Contacto</h2>
+                    <p class="subtitle">Estamos aquí para escucharte</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 900px; margin: 0 auto;">
+                    <form onsubmit="event.preventDefault(); alert('Mensaje enviado. Te responderemos a la brevedad.');">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Asunto</label>
+                            <select>
+                                <option>Consulta general</option>
+                                <option>Alianzas corporativas</option>
+                                <option>Donaciones</option>
+                                <option>Prensa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mensaje</label>
+                            <textarea rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">ENVIAR MENSAJE</button>
+                    </form>
+
+                    <div>
+                        <h3>Información de Contacto</h3>
+                        <p style="margin: 1rem 0;"><strong>Presidente:</strong> Alfonso Barril</p>
+                        <p style="margin: 1rem 0;"><strong>Email:</strong> <a href="mailto:alfonsobarril@gmail.com" style="color: var(--turquesa);">alfonsobarril@gmail.com</a></p>
+                        <p style="margin: 1rem 0;"><strong>Teléfono:</strong> <a href="tel:+56968424913" style="color: var(--turquesa);">+56 9 6842 4913</a></p>
+                        <p style="margin: 1rem 0;"><strong>RUT:</strong> 65.215.454-9</p>
+                        
+                        <h4 style="margin-top: 2rem;">Síguenos</h4>
+                        <div class="footer-social" style="justify-content: flex-start;">
+                            <a href="https://instagram.com/tucuenta" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://facebook.com/tucuenta" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://twitter.com/tucuenta" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="https://youtube.com/tucanal" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                            <a href="https://linkedin.com/company/tucuenta" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINAS LEGALES -->
+        <section id="privacidad" class="section">
+            <div class="container" style="max-width: 800px;">
+                <h2>Política de Privacidad</h2>
+                <p><strong>1. Información recopilada:</strong> Recopilamos datos necesarios para procesar donaciones, gestionar voluntariado y enviar comunicaciones (nombre, RUT, email, teléfono).</p>
+                <p><strong>2. Uso de la información:</strong> Utilizamos tus datos exclusivamente para los fines declarados y para emitir certificados tributarios ante el SII.</p>
+                <p><strong>3. Derechos del titular:</strong> De acuerdo a la Ley 19.628, tienes derecho a acceder, rectificar o cancelar tus datos personales contactando a alfonsobarril@gmail.com.</p>
+                <p><strong>4. Seguridad:</strong> Utilizamos cifrado SSL y pasarelas de pago certificadas para proteger tu información financiera.</p>
+            </div>
+        </section>
+
+        <section id="terminos" class="section">
+            <div class="container" style="max-width: 800px;">
+                <h2>Términos de Uso</h2>
+                <p>Al utilizar este sitio web, aceptas que la información proporcionada es de carácter orientativo. La Fundación Latinoamérica Joven se reserva el derecho de modificar estos términos. Jurisdicción: República de Chile.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER CON REDES SOCIALES -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+                    <img src="images/logo-flaj.png" alt="Fundación Latinoamérica Joven" style="height: 50px; width: auto; border-radius: 8px;" onerror="this.style.display='none'">
+                    <h3 style="color: white; margin: 0;">Fundación Latinoamérica Joven</h3>
+                </div>
+                <p>Promovemos la salud mental a través del deporte, la educación, el arte, la cultura y el medio ambiente en sectores vulnerables de Chile.</p>
+                <p class="mono" style="margin-top: 1rem; font-size: 0.9rem;">RUT: 65.215.454-9</p>
+                <p style="font-size: 0.85rem; color: var(--turquesa-claro); margin-top: 0.5rem;">Inscrita en el Registro de Entidades Donatarias — Ley 21.440</p>
+                
+                <!-- Redes Sociales en Footer -->
+                <div class="footer-social">
+                    <a href="https://instagram.com/tucuenta" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com/tucuenta" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://twitter.com/tucuenta" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://youtube.com/tucanal" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://linkedin.com/company/tucuenta" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a onclick="navigateTo('inicio')">Inicio</a></li>
+                    <li><a onclick="navigateTo('nosotros')">Nosotros</a></li>
+                    <li><a onclick="navigateTo('impacto')">Impacto</a></li>
+                    <li><a onclick="navigateTo('dona')">Donar</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a onclick="navigateTo('ley-21440')">Ley 21.440</a></li>
+                    <li><a onclick="navigateTo('transparencia')">Transparencia</a></li>
+                    <li><a onclick="navigateTo('privacidad')">Privacidad</a></li>
+                    <li><a onclick="navigateTo('terminos')">Términos de Uso</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contacto</h4>
+                <ul>
+                    <li>alfonsobarril@gmail.com</li>
+                    <li>+56 9 6842 4913</li>
+                    <li>Estación Central, Santiago, Chile</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Fundación Latinoamérica Joven. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- COOKIE BANNER -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <p>Utilizamos cookies para mejorar tu experiencia y medir el impacto de nuestras campañas. Al continuar navegando, aceptas nuestra <a onclick="navigateTo('privacidad')" style="color: var(--turquesa-claro); cursor: pointer; text-decoration: underline;">Política de Privacidad</a>.</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button class="btn btn-primary" style="padding: 0.5rem 1rem;" onclick="acceptCookies()">Aceptar todas</button>
+                <button class="btn btn-secondary" style="padding: 0.5rem 1rem; border-color: white; color: white;" onclick="acceptCookies()">Solo necesarias</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CERTIFICADO -->
+    <div id="modal-certificado" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <div style="text-align: center; color: var(--verde-salvia); font-size: 3rem; margin-bottom: 1rem;">✓</div>
+            <h2 style="text-align: center;">¡Gracias por tu donación!</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Tu aporte ya está transformando vidas.</p>
+            
+            <div id="certificado-preview">
+                <h3 style="color: var(--turquesa); margin-bottom: 1rem;">CERTIFICADO DE DONACIÓN — Ley 21.440</h3>
+                <p><strong>Fundación Latinoamérica Joven</strong> | RUT: 65.215.454-9</p>
+                <hr style="border: 0; border-top: 1px solid var(--arena); margin: 1.5rem 0;">
+                <p><strong>Donante:</strong> <span id="cert-nombre">Nombre</span></p>
+                <p><strong>RUT:</strong> <span id="cert-rut">RUT</span></p>
+                <p><strong>Monto:</strong> <span id="cert-monto" class="mono">$0</span> CLP</p>
+                <p><strong>Fecha:</strong> <span id="cert-fecha">Fecha</span></p>
+                <p><strong>Destino:</strong> <span id="cert-destino">General</span></p>
+                <p class="mono" style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--gris-calido);">N° Certificado: <span id="cert-numero">000000</span></p>
+                <p style="font-size: 0.8rem; margin-top: 1rem; color: var(--verde-salvia);">Válido para beneficios tributarios Ley 21.440</p>
+            </div>
+
+            <button class="btn btn-primary btn-full" onclick="descargarPDF()">DESCARGAR CERTIFICADO PDF</button>
+            
+            <div style="background: var(--marfil); padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                <h4>Próximos pasos para declarar ante el SII:</h4>
+                <ol style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--gris-calido);">
+                    <li>Ingresa a sii.cl con tu RUT y clave.</li>
+                    <li>Ve a "Renta 2026" > Donaciones.</li>
+                    <li>Ingresa el monto y el RUT de la fundación (65.215.454-9).</li>
+                    <li>Adjunta este Certificado N° 73.</li>
+                </ol>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <p>Comparte tu aporte:</p>
+                <button class="btn btn-secondary" style="margin-top: 0.5rem;" onclick="alert('Enlace copiado al portapapeles')">Copiar enlace para compartir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // =========================================================
+        // NAVEGACIÓN SPA
+        // =========================================================
+        function navigateTo(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active-link');
+                });
+                
+                document.getElementById('main-nav').classList.remove('active');
+                
+                setTimeout(observeElements, 100);
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('main-nav').classList.toggle('active');
+        }
+
+        // =========================================================
+        // HEADER SCROLL
+        // =========================================================
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // =========================================================
+        // INTERSECTION OBSERVER
+        // =========================================================
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        if (entry.target.classList.contains('progress-bar') || entry.target.classList.contains('fund-bar-fill')) {
+                            entry.target.style.width = entry.target.getAttribute('data-width');
+                        }
+                        
+                        if (entry.target.classList.contains('count-up') && !entry.target.classList.contains('counted')) {
+                            animateCount(entry.target);
+                            entry.target.classList.add('counted');
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-up, .progress-bar, .fund-bar-fill, .count-up').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function animateCount(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    el.textContent = target + (target === 100 ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // =========================================================
+        // TABS
+        // =========================================================
+        function switchTab(tabId) {
+            const container = document.querySelector('#dona');
+            if (!container) return;
+            
+            container.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            container.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+            event.target.setAttribute('aria-selected', 'true');
+        }
+
+        function switchDocTab(tabId) {
+            const container = document.querySelector('#transparencia');
+            if (!container) return;
+            
+            container.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // =========================================================
+        // CALCULADORAS TRIBUTARIAS
+        // =========================================================
+        const UTM = 67000;
+
+        function actualizarBeneficio(monto) {
+            if (!monto || monto <= 0) return;
+            const beneficio = Math.round(monto * 0.15);
+            const el = document.getElementById('beneficio-estimado');
+            if (el) el.textContent = '$' + beneficio.toLocaleString('es-CL');
+        }
+
+        function calcularPersonaNatural() {
+            const rentaMensual = parseFloat(document.getElementById('pn-renta').value) || 0;
+            const montoMensual = parseFloat(document.getElementById('pn-monto').value) || 0;
+            
+            const donacionAnual = montoMensual * 12;
+            const baseImponible = rentaMensual * 12;
+            const tope = Math.min(10000 * UTM, baseImponible * 0.05);
+            const deducible = Math.min(donacionAnual, tope);
+            
+            let tasa = 0.04;
+            if (baseImponible > 13500000) tasa = 0.0867;
+            if (baseImponible > 30000000) tasa = 0.1333;
+            if (baseImponible > 50000000) tasa = 0.2033;
+            if (baseImponible > 70000000) tasa = 0.2722;
+            if (baseImponible > 110000000) tasa = 0.30;
+            if (baseImponible > 180000000) tasa = 0.35;
+
+            const ahorro = deducible * tasa;
+            const costoReal = donacionAnual - ahorro;
+
+            const html = `
+                <p><strong>Donación anual:</strong> $${donacionAnual.toLocaleString('es-CL')}</p>
+                <p><strong>Tope deducible (5% base o 10.000 UTM):</strong> $${tope.toLocaleString('es-CL')}</p>
+                <p><strong>Monto efectivamente deducible:</strong> $${deducible.toLocaleString('es-CL')}</p>
+                <p style="color: var(--verde-salvia); font-weight: 600; margin-top: 0.5rem;"><strong>Ahorro estimado en impuestos:</strong> $${Math.round(ahorro).toLocaleString('es-CL')}</p>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem;">Costo real de tu donación: $${Math.round(costoReal).toLocaleString('es-CL')}</p>
+            `;
+            
+            const resDiv = document.getElementById('pn-resultado');
+            if (resDiv) {
+                resDiv.innerHTML = html;
+                resDiv.style.display = 'block';
+            }
+        }
+
+        function calcularEmpresa() {
+            const base = parseFloat(document.getElementById('emp-base').value) || 0;
+            const monto = parseFloat(document.getElementById('emp-monto').value) || 0;
+            const regimen = document.getElementById('emp-regimen').value;
+            
+            const resDiv = document.getElementById('emp-resultado');
+            if (!resDiv) return;
+            
+            if (regimen === 'pyme_general') {
+                resDiv.innerHTML = '<p style="color: var(--coral-suave); font-weight: 600;">⚠️ El régimen Pro Pyme General NO permite acogerse a los beneficios de la Ley 21.440.</p>';
+                resDiv.style.display = 'block';
+                return;
+            }
+            
+            const tope = Math.min(20000 * UTM, base * 0.05);
+            const deducible = Math.min(monto, tope);
+            const ahorro = deducible * 0.25;
+            
+            resDiv.innerHTML = `
+                <p><strong>Tope deducible:</strong> $${tope.toLocaleString('es-CL')}</p>
+                <p><strong>Monto deducible:</strong> $${deducible.toLocaleString('es-CL')}</p>
+                <p style="color: var(--verde-salvia); font-weight: 600; margin-top: 0.5rem;"><strong>Ahorro estimado (25%):</strong> $${Math.round(ahorro).toLocaleString('es-CL')}</p>
+            `;
+            resDiv.style.display = 'block';
+        }
+
+        // =========================================================
+        // VALIDACIÓN Y PROCESAMIENTO
+        // =========================================================
+        function validarRUT(input) {
+            let rut = input.value.replace(/\./g, '').replace('-', '').toUpperCase();
+            if (rut.length < 2) return false;
+            
+            const cuerpo = rut.slice(0, -1);
+            const dv = rut.slice(-1);
+            let suma = 0;
+            let multiplo = 2;
+            
+            for (let i = cuerpo.length - 1; i >= 0; i--) {
+                suma += parseInt(cuerpo.charAt(i)) * multiplo;
+                multiplo = multiplo < 7 ? multiplo + 1 : 2;
+            }
+            
+            const dvEsperado = 11 - (suma % 11);
+            const dvCalculado = dvEsperado === 11 ? '0' : dvEsperado === 10 ? 'K' : dvEsperado.toString();
+            
+            const isValid = dvCalculado === dv;
+            const errorEl = document.getElementById('rut-error');
+            if (errorEl) errorEl.style.display = isValid ? 'none' : 'block';
+            return isValid;
+        }
+
+        function procesarDonacion(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('donante-nombre').value;
+            const rut = document.getElementById('donante-rut').value;
+            const email = document.getElementById('donante-email').value;
+            
+            if (!validarRUT(document.getElementById('donante-rut'))) {
+                alert('Por favor, ingresa un RUT válido.');
+                return;
+            }
+            
+            let monto = 0;
+            const radios = document.getElementsByName('monto');
+            for (let r of radios) {
+                if (r.checked) monto = parseInt(r.value);
+            }
+            const custom = document.getElementById('monto-custom').value;
+            if (custom) monto = parseInt(custom);
+            
+            if (monto <= 0) {
+                alert('Por favor, selecciona o ingresa un monto válido.');
+                return;
+            }
+            
+            const certNombre = document.getElementById('cert-nombre');
+            const certRut = document.getElementById('cert-rut');
+            const certMonto = document.getElementById('cert-monto');
+            const certFecha = document.getElementById('cert-fecha');
+            const certDestino = document.getElementById('cert-destino');
+            const certNumero = document.getElementById('cert-numero');
+            
+            if (certNombre) certNombre.textContent = nombre;
+            if (certRut) certRut.textContent = rut;
+            if (certMonto) certMonto.textContent = '$' + monto.toLocaleString('es-CL');
+            if (certFecha) certFecha.textContent = new Date().toLocaleDateString('es-CL');
+            if (certDestino) {
+                const select = document.getElementById('destino-donacion');
+                certDestino.textContent = select ? select.options[select.selectedIndex].text : 'General';
+            }
+            if (certNumero) certNumero.textContent = Math.floor(Math.random() * 900000) + 100000;
+            
+            const modal = document.getElementById('modal-certificado');
+            if (modal) modal.classList.add('active');
+        }
+
+        function descargarPDF() {
+            const element = document.getElementById('certificado-preview');
+            if (!element) return;
+            
+            const opt = {
+                margin: 1,
+                filename: 'Certificado_Donacion_FLAJ.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal-certificado');
+            if (modal) modal.classList.remove('active');
+        }
+
+        // =========================================================
+        // FAQ
+        // =========================================================
+        function toggleFaq(btn) {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', !expanded);
+            const answer = btn.nextElementSibling;
+            
+            if (!expanded) {
+                answer.style.maxHeight = answer.scrollHeight + "px";
+            } else {
+                answer.style.maxHeight = null;
+            }
+        }
+
+        // =========================================================
+        // COOKIES
+        // =========================================================
+        function checkCookies() {
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    const banner = document.getElementById('cookie-banner');
+                    if (banner) banner.classList.add('show');
+                }, 1000);
+            }
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            const banner = document.getElementById('cookie-banner');
+            if (banner) banner.classList.remove('show');
+        }
+
+        // =========================================================
+        // INICIALIZACIÓN
+        // =========================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            observeElements();
+            checkCookies();
+            actualizarBeneficio(25000);
+            
+            const modal = document.getElementById('modal-certificado');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target.id === 'modal-certificado') closeModal();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
